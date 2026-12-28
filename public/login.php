@@ -32,7 +32,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
 
         </style>
         <h1>Welcome Back</h1>
-        <p class="login_subtitle">Sign in to your GreenGrid account</p>
+        <p class="login_subtitle">Unlock your Wardrobe</p>
 
         <?php
             if ($error != null) {
