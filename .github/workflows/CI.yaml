@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: wardrobe
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql
+
+      - name: Check PHP syntax
+        run: find . -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Test database schema
+        run: psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d wardrobe -f schema.sql
+        env:
+          PGPASSWORD: testpassword
