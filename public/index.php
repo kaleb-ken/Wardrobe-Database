@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../src/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $pdo->prepare(
