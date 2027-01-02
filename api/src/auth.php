@@ -17,13 +17,6 @@
         }
     }
 
-    function require_login(): void{
-        start_session();
-        if(empty($_SESSION['user_id'])){
-            header('Location: /login.php');
-            exit();
-        }
-    }
 
     function csrf_token(): string {
         start_session();
@@ -35,10 +28,11 @@
 
     function csrf_check(): void {
         start_session();
-        $sent = $_POST['csrf'] ?? '';
+        $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
         if (!hash_equals($_SESSION['csrf'] ?? '', $sent)) {
             http_response_code(403);
-            exit('Invalid request.');
+            header('Content-Type: application/json');
+            exit(json_encode(['error' => 'Invalid request']));
         }
     }
 

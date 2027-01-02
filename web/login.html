@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 require __DIR__ ."/../src/db.php";
 require __DIR__ ."/../src/auth.php";
 
@@ -14,9 +14,11 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     }
     $error = "Invalid Credentials";
 }
-?>
+?> -->
 
-<?php include  __DIR__ . '/inc/header.inc'?>
+<!DOCTYPE html>
+<html lang="en">
+
     <body>
         <style>
 
@@ -34,7 +36,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
         <h1>Welcome Back</h1>
         <p class="login_subtitle">Unlock your Wardrobe</p>
 
-        <?php
+        <!-- <?php
             if ($error != null) {
 
                 echo '<section class="login_error">';
@@ -43,7 +45,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
                 echo '</section>';
 
             }
-        ?>
+        ?> -->
 
         <form method="POST" novalidate="novalidate">
             <!-- Username -->
